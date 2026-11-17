@@ -1,611 +1,594 @@
+
 <!DOCTYPE html>
-<html lang="zh-Hant">
-
+<html lang="zh-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="個人介紹網站" />
-  <title>我的個人介紹</title>
-  <style>
-    :root {
-      --bg: #f7f8fc;
-      --card: rgba(255, 255, 255, 0.82);
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #5b67f1;
-      --primary-dark: #4450d8;
-      --border: rgba(148, 163, 184, 0.22);
-      --shadow: 0 18px 50px rgba(31, 41, 55, 0.10);
-      --radius: 22px;
-    }
-        .contact-form {
-    max-width: 500px;
-    margin: 30px auto 0;
-    text-align: left;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>綠色3D平台</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.form-group {
-    margin-bottom: 20px;
+body {
+    overflow: hidden;
+    background: #dedacb;
 }
 
-.form-group label {
+#scene {
+    width: 100vw;
+    height: 100vh;
+}
+
+#message {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: #f1ead8;
+    padding: 15px;
+    font-family: sans-serif;
+    z-index: 10;
+}
+
+button {
+    padding: 8px 15px;
+    margin-top: 8px;
+}
+
+/* 人物對話框 */
+#characterBubble {
+    position: fixed;
     display: block;
-    margin-bottom: 6px;
-    font-weight: 700;
+    padding: 10px 16px;
+    background: white;
+    color: #333;
+    border: 2px solid #d6ad42;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    z-index: 10;
 }
 
-.form-group input {
-    width: 100%;
-    padding: 12px 14px;
+#characterBubble::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 9px 8px 0;
+    border-style: solid;
+    border-color: white transparent transparent;
+}
+
+/* 右側資訊面板 */
+#characterPanel {
+    position: fixed;
+    top: 0;
+    right: -360px;
+    width: 300px;
+    height: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    background: #fffaf0;
+    color: #493b29;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.2);
+    z-index: 20;
+    transition: right 0.35s ease;
+    font-family: Arial, sans-serif;
+}
+
+#characterPanel.active {
+    right: 0;
+}
+
+#characterPanel h2 {
+    margin-top: 50px;
+    color: #a87919;
+}
+
+#characterPanel p {
+    line-height: 1.8;
+}
+
+#closeCharacterPanel {
+    position: absolute;
+    top: 18px;
+    right: 18px;
     border: none;
-    border-radius: 10px;
-    font-size: 1rem;
-}
-
-.form-group input:focus {
-    outline: 3px solid rgba(255, 255, 255, 0.4);
-}
-
-.contact-form button {
-    width: 100%;
-    margin-top: 5px;
+    background: transparent;
+    font-size: 24px;
     cursor: pointer;
-    border: none;
 }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Segoe UI", "Noto Sans TC", sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(91, 103, 241, 0.16), transparent 32%),
-        radial-gradient(circle at right 25%, rgba(110, 231, 183, 0.16), transparent 24%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(16px);
-      background: rgba(247, 248, 252, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      min-height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .logo {
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 24px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .hero {
-      min-height: calc(100vh - 70px);
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 56px;
-      padding: 64px 0;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 18px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(91, 103, 241, 0.10);
-      color: var(--primary);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    h1 {
-      font-size: clamp(2.7rem, 6vw, 5.2rem);
-      line-height: 1.05;
-      letter-spacing: -0.04em;
-      margin-bottom: 22px;
-    }
-
-    .accent {
-      color: var(--primary);
-    }
-
-    .hero p {
-      max-width: 640px;
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 20px;
-      border-radius: 14px;
-      font-weight: 700;
-      transition: 0.2s ease;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 10px 26px rgba(91, 103, 241, 0.28);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      border-color: var(--border);
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      border-color: rgba(91, 103, 241, 0.28);
-    }
-
-    .profile-card {
-      position: relative;
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      background: var(--card);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-    }
-
-    .profile-photo {
-      aspect-ratio: 4 / 5;
-      width: 100%;
-      border-radius: 22px;
-      display: grid;
-      place-items: center;
-      background:
-        linear-gradient(135deg, rgba(91,103,241,0.14), rgba(110,231,183,0.18)),
-        #edf0f7;
-      color: var(--muted);
-      text-align: center;
-      padding: 20px;
-      overflow: hidden;
-    }
-
-    .profile-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: inherit;
-    }
-
-    section {
-      padding: 90px 0;
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin-bottom: 14px;
-      letter-spacing: -0.03em;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 36px;
-    }
-
-    .about-grid,
-    .cards {
-      display: grid;
-      gap: 22px;
-    }
-
-    .about-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .cards {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .card {
-      padding: 28px;
-      border-radius: var(--radius);
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 34px rgba(31, 41, 55, 0.06);
-      backdrop-filter: blur(14px);
-    }
-
-    .card h3 {
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    .card p {
-      color: var(--muted);
-    }
-
-    .skill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .skill {
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(91, 103, 241, 0.09);
-      color: #4450b8;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .project-card {
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .project-tag {
-      color: var(--primary);
-      font-size: 0.85rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .contact-box {
-      text-align: center;
-      padding: 48px 28px;
-      border-radius: 28px;
-      color: white;
-      background: linear-gradient(135deg, #5360e8, #707cf6);
-      box-shadow: 0 20px 50px rgba(91, 103, 241, 0.25);
-    }
-
-    .contact-box p {
-      max-width: 620px;
-      margin: 12px auto 24px;
-      color: rgba(255,255,255,0.82);
-    }
-
-    .contact-box .btn {
-      background: white;
-      color: var(--primary-dark);
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      padding: 30px 20px 44px;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 768px) {
-  .hero,
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cards {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .cards .card {
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .project-card {
-    min-height: auto;
-  }
-
-  section {
-    padding: 50px 0;
-  }
-}
-@media (max-width: 768px) {
-  .cards {
+.character-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background: #f4dfaa;
     display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .cards .card {
-    flex: none;
-    width: 100%;
-    min-height: 0;
-    box-sizing: border-box;
-    position: relative;
-    overflow: visible;
-  }
-
-  .project-card {
-    min-height: 0;
-  }
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
 }
-    /* 表單成功後，只鎖定表單本身 */
-    .contact-form.submitted {
-      background: #d3d3d3;
-      padding: 20px;
-      border-radius: 12px;
-    }
 
-    .contact-form.submitted input,
-    .contact-form.submitted button {
-      pointer-events: none;
-      opacity: 0.65;
-    }
-    
-
-  </style>
+</style>
 </head>
 
+<!-- 人物頭上對話框 -->
+<div id="characterBubble">
+    你好！點擊我看看
+</div>
+
+<!-- 右側人物資訊面板 -->
+<div id="characterPanel">
+    <button id="closeCharacterPanel">✕</button>
+
+    <h2>人物資訊</h2>
+
+    <div class="character-avatar">👤</div>
+
+    <h3>神秘人物</h3>
+
+    <p>人物編號：222</p>
+    <p>歡迎來到這個 3D 世界！</p>
+</div>
+
 <body>
-  <header>
-    <div class="container">
-      <nav>
-        <a class="logo" href="#home">主頁</a>
-        <ul class="nav-links">
-          <li><a href="#about">關於我</a></li>
-          <li><a href="#contact">聯絡我</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero container" id="home">
-      <div>
-        <span class="eyebrow">自我介紹網頁</span>
-        <h1>我是 <span class="accent">梁家豪</span></h1>
-        <p>
-          我是一位對科技、設計與創作充滿興趣的人。喜歡把想法轉化成實際作品，
-          並持續學習新的工具與知識。這裡記錄了我的自我介紹、技能與作品。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-secondary" href="#contact">聯絡我</a>
-        </div>
-      </div>
+<div id="message">
+    <h3>3D 綠色平台</h3>
+    <p id="status">正在載入 3D 場景...</p>
+    <button id="reset">重設鏡頭</button>
+</div>
 
-      <div class="profile-card">
-        <div class="profile-photo">
-          <!-- 如果你有照片，可把下面文字刪掉，改成：
-          <img src="me.jpg" alt="我的個人照片">
-          -->
-          <div>
-          <img src="me.jpg" alt="我的個人照片">
-          </div>
-        </div>
-      </div>
-    </section>
+<div id="scene"></div>
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+<script type="module">
 
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title">關於我</h2>
-        <p class="section-desc">
-          我是一名大學生，目前正在勤益科技大學就讀，科系為資訊管理系。
-        </p>
+import * as THREE from 'three';
 
-        <div class="about-grid">
-          <div class="card">
-            <h3>我的故事</h3>
-            <p>
-              我喜歡研究新科技，也享受解決問題的過程。
-              對我來說，每一個專案都是一次學習與成長的機會。
-            </p>
-          </div>
-          <div class="card">
-            <h3>我的興趣</h3>
-            <p>
-              程式設計、網頁開發、音樂、看動漫，以及探索各種有趣的新事物。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+import { OrbitControls } from
+'three/addons/controls/OrbitControls.js';
 
-    <section id="skills">
-      <div class="container">
-        <h2 class="section-title">我的技能</h2>
-        <p class="section-desc">
-          程式設計。
-        </p>
+try {
 
-        <div class="card">
-          <h3>Skills & Tools</h3>
-          <div class="skill-list">
-            <span class="skill">HTML</span>
-            <span class="skill">JavaScript</span>
-            <span class="skill">C#</span>
-          </div>
-        </div>
-      </div>
-    </section>
+// 1. 建立場景
+const scene = new THREE.Scene();
 
-    <section id="projects">
-      <div class="container">
-        <h2 class="section-title">我的作品</h2>
+scene.background = new THREE.Color(0x87CEEB);
 
-        <div class="cards">
-          <article class="card project-card">
-            <div>
-              <div class="project-tag">html撰寫</div>
-              <h3>自我介紹網頁</h3>
-              <p>使用AI建構出架構，再由我修改細節</p>
-            </div>
-          </article>
+// 加入霧化效果，讓遠方更有天空感
+scene.fog = new THREE.Fog(
+    0x87CEEB,
+    100,
+    260
+);
 
-          <article class="card project-card">
-            <h3>無</h3>
-          </article>
+// 2. 建立鏡頭
+const camera = new THREE.PerspectiveCamera(
+    50,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    1000
+);
 
-          <article class="card project-card">
-            <h3>無</h3>
-          </article>
-        </div>
-      </div>
-    </section>
+camera.position.set(35, 30, 35);
+camera.lookAt(0, 0, 0);
 
-   
-<section id="contact">
+// 3. 建立渲染器
+const renderer = new THREE.WebGLRenderer({
+    antialias: true
+});
 
-    <div class="container">
+renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+);
 
-        <article class="contact-box">
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
 
-            <h2>想和我聯絡嗎？</h2>
+renderer.shadowMap.enabled = true;
 
-            <p>
-                歡迎留下您的姓名與 Email，
-                我會透過 Email 與您聯絡。
-            </p>
+document.getElementById("scene")
+.appendChild(renderer.domElement);
+
+// 4. 鏡頭控制
+const controls = new OrbitControls(
+    camera,
+    renderer.domElement
+);
+
+controls.target.set(0, 0, 0);
+controls.enableDamping = true;
+controls.enableRotate = true;
+controls.enableZoom = true;
+controls.enablePan = true;
+
+controls.minDistance = 15;
+controls.maxDistance = 80;
+controls.maxPolarAngle = Math.PI / 2.05;
+
+controls.update();
 
 
-            <!-- 聯絡表單 -->
-            <form class="contact-form" id="contactForm">
-  <div class="form-group">
-    <label for="name">姓名：</label>
-    <input
-      type="text"
-      id="name"
-      name="name"
-      placeholder="請輸入您的姓名"
-      required
-    >
-  </div>
+// 白天環境光
+const ambient = new THREE.HemisphereLight(
+    0xffffff,
+    0x9ab58a,
+    2
+);
 
-  <div class="form-group"> 
-    <label for="email">Email：</label> 
-
-    <input 
-      type="email" 
-      id="email" 
-      name="email" 
-      placeholder="請輸入您的 Email" 
-      required 
-    > 
-
-    <span id="emailError" style="display: none; color: red;">
-      Email 格式不正確
-    </span>
-  </div>
-
-  <button type="submit" class="btn">送出</button>
-
-  <!-- 送出後顯示的提示 -->
-  <p id="successMessage" style="display: none;">
-    ✅ 表單送出成功！謝謝您的聯絡。
-  </p>
-</form>
-
-        </article>
-
-    </div>
-
-</section>
-```
-
-  </main>
+scene.add(ambient);
 
 
-  <footer>
-    © <span id="year"></span> 你的名字. All rights reserved.
-  </footer>
+// 白天太陽光
+const sunLightDay = new THREE.DirectionalLight(
+    0xfff4dc,
+    3
+);
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-  <script>
-    document.getElementById("contactForm").addEventListener("submit", function(event) {
-      event.preventDefault();
+sunLightDay.position.set(40, 70, 30);
 
-      const form = this;
-      const successMessage = document.getElementById("successMessage");
+sunLightDay.castShadow = true;
 
-      // 原本的送出成功提示
-      successMessage.style.display = "block";
+scene.add(sunLightDay);
 
-      // 成功後只鎖定「表單」，其他網頁區域仍然可以操作
-      form.classList.add("submitted");
+// 7. 建立綠色正方形平台
+const geometry = new THREE.BoxGeometry(
+    60, 1, 60
+);
 
-      form.querySelectorAll("input, button").forEach(function(element) {
-        element.disabled = true;
-      });
+const material = new THREE.MeshStandardMaterial({
+    color: 0x62965a,
+    roughness: 1,
+    metalness: 0
+});
+
+const platform = new THREE.Mesh(
+    geometry,
+    material
+);
+
+platform.position.set(0, 0, 0);
+
+scene.add(platform);
+
+
+
+// ============================
+// 建立 3D 樹木
+// ============================
+
+// 樹木群組
+const tree = new THREE.Group();
+
+// 樹幹
+const trunkGeometry = new THREE.CylinderGeometry(
+    2,  // 上方半徑
+    4,   // 下方半徑
+    30,     // 高度
+    8      // 圓周分段
+);
+
+const trunkMaterial = new THREE.MeshStandardMaterial({
+    color: 0x79502f,
+    roughness: 1
+});
+
+const trunk = new THREE.Mesh(
+    trunkGeometry,
+    trunkMaterial
+);
+
+trunk.position.y = 0;
+tree.add(trunk);
+
+// 樹冠
+const leavesGeometry = new THREE.SphereGeometry(
+    10,
+    8,
+    8
+);
+
+const leavesMaterial = new THREE.MeshStandardMaterial({
+    color: 0x267b38,
+    roughness: 1
+});
+
+const leaves = new THREE.Mesh(
+    leavesGeometry,
+    leavesMaterial
+);
+
+leaves.position.y = 5.5;
+tree.add(leaves);
+
+// 加入場景
+tree.position.set(5, 13, 5);
+
+scene.add(tree);
+
+
+
+ // ============================
+ // 建立 3D 人物
+ // ============================
+
+const characterGroup = new THREE.Group();
+
+// 人物材質
+const characterSkin = new THREE.MeshStandardMaterial({
+    color: 0xffd1a4,
+    roughness: 1
+});
+
+const characterClothes = new THREE.MeshStandardMaterial({
+    color: 0x3867a8,
+    roughness: 1
+});
+
+const characterPants = new THREE.MeshStandardMaterial({
+    color: 0x303744,
+    roughness: 1
+});
+
+// 頭部
+const characterHead = new THREE.Mesh(
+    new THREE.SphereGeometry(0.4, 16, 12),
+    characterSkin
+);
+characterHead.position.y = 2.5;
+characterGroup.add(characterHead);
+
+// 身體
+const characterBody = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.35, 0.45, 1.1, 8),
+    characterClothes
+);
+characterBody.position.y = 1.6;
+characterGroup.add(characterBody);
+
+// 左右手臂
+const armGeometry = new THREE.CylinderGeometry(
+    0.12, 0.14, 0.9, 8
+);
+
+const leftArm = new THREE.Mesh(armGeometry, characterClothes);
+leftArm.position.set(-0.48, 1.65, 0);
+leftArm.rotation.z = 0.8;
+characterGroup.add(leftArm);
+
+const rightArm = new THREE.Mesh(armGeometry, characterClothes);
+rightArm.position.set(0.48, 1.65, 0);
+rightArm.rotation.z = -0.8;
+characterGroup.add(rightArm);
+
+// 左右腿
+const legGeometry = new THREE.CylinderGeometry(
+    0.14, 0.16, 0.8, 8
+);
+
+const leftLeg = new THREE.Mesh(legGeometry, characterPants);
+leftLeg.position.set(-0.2, 0.45, 0);
+characterGroup.add(leftLeg);
+
+const rightLeg = new THREE.Mesh(legGeometry, characterPants);
+rightLeg.position.set(0.2, 0.45, 0);
+characterGroup.add(rightLeg);
+
+// 人物位置
+characterGroup.position.set(20, 0, 8);
+
+// 加入場景
+scene.add(characterGroup);
+
+ // ============================
+ // 點擊人物開啟資訊面板
+ // ============================
+
+const characterRaycaster = new THREE.Raycaster();
+const characterMouse = new THREE.Vector2();
+
+const characterPanel = document.getElementById(
+    "characterPanel"
+);
+
+const characterBubble = document.getElementById(
+    "characterBubble"
+);
+
+// 點擊人物
+renderer.domElement.addEventListener("click", function(event) {
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    characterMouse.x =
+        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+    characterMouse.y =
+        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    characterRaycaster.setFromCamera(
+        characterMouse,
+        camera
+    );
+
+    const hits = characterRaycaster.intersectObject(
+        characterGroup,
+        true
+    );
+
+    if (hits.length > 0) {
+        characterPanel.classList.add("active");
+    }
+});
+
+// 關閉人物資訊
+document.getElementById(
+    "closeCharacterPanel"
+).addEventListener("click", function() {
+
+    characterPanel.classList.remove("active");
+
+});
+// ============================
+ // 更新人物頭上對話框位置
+ // ============================
+
+function updateCharacterBubble() {
+
+    const bubblePosition = new THREE.Vector3(
+        0,
+        3.2,
+        0
+    );
+
+    characterGroup.localToWorld(bubblePosition);
+
+    bubblePosition.project(camera);
+
+    const screenX =
+        (bubblePosition.x * 0.5 + 0.5) *
+        renderer.domElement.clientWidth;
+
+    const screenY =
+        (-bubblePosition.y * 0.5 + 0.5) *
+        renderer.domElement.clientHeight;
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    characterBubble.style.left =
+        (rect.left + screenX) + "px";
+
+    characterBubble.style.top =
+        (rect.top + screenY) + "px";
+
+    // 人物在鏡頭後方時隱藏對話框
+    characterBubble.style.display =
+        bubblePosition.z < 1 ? "block" : "none";
+}
+
+
+// 啟用陰影
+trunk.castShadow = true;
+leaves.castShadow = true;
+
+// 建立雲朵
+function createCloud(x, y, z) {
+
+    const cloud = new THREE.Group();
+
+    const cloudMaterial =
+        new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            roughness: 1
+        });
+
+    const positions = [
+        [0, 0, 0],
+        [2, 0.5, 0],
+        [-2, 0.3, 0],
+        [0.5, 1, 0]
+    ];
+
+    positions.forEach(pos => {
+
+        const geometry =
+            new THREE.SphereGeometry(2, 16, 16);
+
+        const sphere = new THREE.Mesh(
+            geometry,
+            cloudMaterial
+        );
+
+        sphere.position.set(
+            pos[0],
+            pos[1],
+            pos[2]
+        );
+
+        cloud.add(sphere);
     });
 
-  </script>
-  <script>
-  const emailInput = document.getElementById("email");
-  const emailError = document.getElementById("emailError");
+    cloud.position.set(x, y, z);
 
-  emailInput.addEventListener("input", function () {
-    if (emailInput.value === "") {
-      emailError.style.display = "none";
-      return;
-    }
+    scene.add(cloud);
+}
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// 天空中的雲朵
 
-    if (emailPattern.test(emailInput.value)) {
-      emailError.style.display = "none";
-    } else {
-      emailError.style.display = "block";
-    }
-  });
+createCloud(-35, 25, -35);
+createCloud(35, 30, -25);
+createCloud(-40, 35, 30);
+createCloud(40, 25, 35);
+createCloud(0, 38, -50);
+
+// 8. 動畫
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    controls.update();
+
+    updateCharacterBubble(); // 新增這行
+
+    renderer.render(scene, camera);
+}
+animate();
+
+// 9. 重設鏡頭
+document.getElementById("reset")
+.addEventListener("click", () => {
+
+    camera.position.set(35, 30, 35);
+
+    controls.target.set(0, 0, 0);
+
+    controls.update();
+});
+
+// 10. 螢幕尺寸
+window.addEventListener("resize", () => {
+
+    camera.aspect =
+        window.innerWidth / window.innerHeight;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+});
+
+document.getElementById("status").textContent =
+    "3D 平台載入成功";
+
+} catch (error) {
+
+    document.getElementById("status").textContent =
+        "載入失敗：" + error.message;
+
+    console.error(error);
+}
+
 </script>
-  </body>
+
+</body>
 </html>
-
-
