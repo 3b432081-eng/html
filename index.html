@@ -1,124 +1,123 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>綠色3D平台</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>綠色3D平台</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    overflow: hidden;
-    background: #dedacb;
-}
+        body {
+            overflow: hidden;
+            background: #dedacb;
+        }
 
-#scene {
-    width: 100vw;
-    height: 100vh;
-}
+        #scene {
+            width: 100vw;
+            height: 100vh;
+        }
 
-#message {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    background: #f1ead8;
-    padding: 15px;
-    font-family: sans-serif;
-    z-index: 10;
-}
+        #message {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #f1ead8;
+            padding: 15px;
+            font-family: sans-serif;
+            z-index: 10;
+        }
 
-button {
-    padding: 8px 15px;
-    margin-top: 8px;
-}
+        button {
+            padding: 8px 15px;
+            margin-top: 8px;
+        }
 
-/* 人物對話框 */
-#characterBubble {
-    position: fixed;
-    display: block;
-    padding: 10px 16px;
-    background: white;
-    color: #333;
-    border: 2px solid #d6ad42;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: bold;
-    white-space: nowrap;
-    transform: translate(-50%, -100%);
-    pointer-events: none;
-    z-index: 10;
-}
+        /* 人物對話框 */
+        #characterBubble {
+            position: fixed;
+            display: block;
+            padding: 10px 16px;
+            background: white;
+            color: #333;
+            border: 2px solid #d6ad42;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+            transform: translate(-50%, -100%);
+            pointer-events: none;
+            z-index: 10;
+        }
 
-#characterBubble::after {
-    content: "";
-    position: absolute;
-    bottom: -9px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 9px 8px 0;
-    border-style: solid;
-    border-color: white transparent transparent;
-}
+        #characterBubble::after {
+            content: "";
+            position: absolute;
+            bottom: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 9px 8px 0;
+            border-style: solid;
+            border-color: white transparent transparent;
+        }
 
-/* 右側資訊面板 */
-#characterPanel {
-    position: fixed;
-    top: 0;
-    right: -360px;
-    width: 300px;
-    height: 100%;
-    padding: 25px;
-    box-sizing: border-box;
-    background: #fffaf0;
-    color: #493b29;
-    box-shadow: -4px 0 15px rgba(0,0,0,0.2);
-    z-index: 20;
-    transition: right 0.35s ease;
-    font-family: Arial, sans-serif;
-}
+        /* 右側資訊面板 */
+        #characterPanel {
+            position: fixed;
+            top: 0;
+            right: -360px;
+            width: 300px;
+            height: 100%;
+            padding: 25px;
+            box-sizing: border-box;
+            background: #fffaf0;
+            color: #493b29;
+            box-shadow: -4px 0 15px rgba(0, 0, 0, 0.2);
+            z-index: 20;
+            transition: right 0.35s ease;
+            font-family: Arial, sans-serif;
+        }
 
-#characterPanel.active {
-    right: 0;
-}
+        #characterPanel.active {
+            right: 0;
+        }
 
-#characterPanel h2 {
-    margin-top: 50px;
-    color: #a87919;
-}
+        #characterPanel h2 {
+            margin-top: 50px;
+            color: #a87919;
+        }
 
-#characterPanel p {
-    line-height: 1.8;
-}
+        #characterPanel p {
+            line-height: 1.8;
+        }
 
-#closeCharacterPanel {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    border: none;
-    background: transparent;
-    font-size: 24px;
-    cursor: pointer;
-}
+        #closeCharacterPanel {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            border: none;
+            background: transparent;
+            font-size: 24px;
+            cursor: pointer;
+        }
 
-.character-avatar {
-    width: 90px;
-    height: 90px;
-    margin: 25px auto;
-    border-radius: 50%;
-    background: #f4dfaa;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 48px;
-}
-
-</style>
+        .character-avatar {
+            width: 90px;
+            height: 90px;
+            margin: 25px auto;
+            border-radius: 50%;
+            background: #f4dfaa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+        }
+    </style>
 </head>
 
 <!-- 人物頭上對話框 -->
@@ -142,14 +141,14 @@ button {
 
 <body>
 
-<div id="message">
-    <h3>3D 綠色平台</h3>
-    <p id="status">正在載入 3D 場景...</p>
-    <button id="reset">重設鏡頭</button>
-</div>
+    <div id="message">
+        <h3>3D 綠色平台</h3>
+        <p id="status">正在載入 3D 場景...</p>
+        <button id="reset">重設鏡頭</button>
+    </div>
 
-<div id="scene"></div>
-<script type="importmap">
+    <div id="scene"></div>
+    <script type="importmap">
 {
     "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -157,438 +156,609 @@ button {
     }
 }
 </script>
-<script type="module">
+    <script type="module">
 
-import * as THREE from 'three';
+        import * as THREE from 'three';
 
-import { OrbitControls } from
-'three/addons/controls/OrbitControls.js';
+        import { OrbitControls } from
+            'three/addons/controls/OrbitControls.js';
 
-try {
+        try {
 
-// 1. 建立場景
-const scene = new THREE.Scene();
+            // 1. 建立場景
+            const scene = new THREE.Scene();
 
-scene.background = new THREE.Color(0x87CEEB);
+            scene.background = new THREE.Color(0x87CEEB);
 
-// 加入霧化效果，讓遠方更有天空感
-scene.fog = new THREE.Fog(
-    0x87CEEB,
-    100,
-    260
-);
+            // 加入霧化效果，讓遠方更有天空感
+            scene.fog = new THREE.Fog(
+                0x87CEEB,
+                100,
+                260
+            );
 
-// 2. 建立鏡頭
-const camera = new THREE.PerspectiveCamera(
-    50,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    1000
-);
+            // 2. 建立鏡頭
+            const camera = new THREE.PerspectiveCamera(
+                50,
+                window.innerWidth / window.innerHeight,
+                0.1,
+                1000
+            );
 
-camera.position.set(35, 30, 35);
-camera.lookAt(0, 0, 0);
+            camera.position.set(35, 30, 35);
+            camera.lookAt(0, 0, 0);
 
-// 3. 建立渲染器
-const renderer = new THREE.WebGLRenderer({
-    antialias: true
-});
+            // 3. 建立渲染器
+            const renderer = new THREE.WebGLRenderer({
+                antialias: true
+            });
 
-renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
-);
+            renderer.setSize(
+                window.innerWidth,
+                window.innerHeight
+            );
 
-renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, 2)
-);
+            renderer.setPixelRatio(
+                Math.min(window.devicePixelRatio, 2)
+            );
 
-renderer.shadowMap.enabled = true;
+            renderer.shadowMap.enabled = true;
 
-document.getElementById("scene")
-.appendChild(renderer.domElement);
+            document.getElementById("scene")
+                .appendChild(renderer.domElement);
 
-// 4. 鏡頭控制
-const controls = new OrbitControls(
-    camera,
-    renderer.domElement
-);
+            // 4. 鏡頭控制
+            const controls = new OrbitControls(
+                camera,
+                renderer.domElement
+            );
 
-controls.target.set(0, 0, 0);
-controls.enableDamping = true;
-controls.enableRotate = true;
-controls.enableZoom = true;
-controls.enablePan = true;
+            controls.target.set(0, 0, 0);
+            controls.enableDamping = true;
+            controls.enableRotate = true;
+            controls.enableZoom = true;
+            controls.enablePan = true;
 
-controls.minDistance = 15;
-controls.maxDistance = 80;
-controls.maxPolarAngle = Math.PI / 2.05;
+            controls.minDistance = 15;
+            controls.maxDistance = 80;
+            controls.maxPolarAngle = Math.PI / 2.05;
 
-controls.update();
+            controls.update();
 
 
-// 白天環境光
-const ambient = new THREE.HemisphereLight(
-    0xffffff,
-    0x9ab58a,
-    2
-);
+            // 白天環境光
+            const ambient = new THREE.HemisphereLight(
+                0xffffff,
+                0x9ab58a,
+                2
+            );
 
-scene.add(ambient);
+            scene.add(ambient);
 
 
-// 白天太陽光
-const sunLightDay = new THREE.DirectionalLight(
-    0xfff4dc,
-    3
-);
+            // 白天太陽光
+            const sunLightDay = new THREE.DirectionalLight(
+                0xfff4dc,
+                3
+            );
 
-sunLightDay.position.set(40, 70, 30);
+            sunLightDay.position.set(40, 70, 30);
 
-sunLightDay.castShadow = true;
+            sunLightDay.castShadow = true;
 
-scene.add(sunLightDay);
+            scene.add(sunLightDay);
 
-// 7. 建立綠色正方形平台
-const geometry = new THREE.BoxGeometry(
-    60, 1, 60
-);
+            // 7. 建立綠色正方形平台
+            const geometry = new THREE.BoxGeometry(
+                60, 1, 60
+            );
 
-const material = new THREE.MeshStandardMaterial({
-    color: 0x62965a,
-    roughness: 1,
-    metalness: 0
-});
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x62965a,
+                roughness: 1,
+                metalness: 0
+            });
 
-const platform = new THREE.Mesh(
-    geometry,
-    material
-);
+            const platform = new THREE.Mesh(
+                geometry,
+                material
+            );
 
-platform.position.set(0, 0, 0);
-
-scene.add(platform);
-
+            platform.position.set(0, 0, 0);
 
-
-// ============================
-// 建立 3D 樹木
-// ============================
-
-// 樹木群組
-const tree = new THREE.Group();
-
-// 樹幹
-const trunkGeometry = new THREE.CylinderGeometry(
-    2,  // 上方半徑
-    4,   // 下方半徑
-    30,     // 高度
-    8      // 圓周分段
-);
-
-const trunkMaterial = new THREE.MeshStandardMaterial({
-    color: 0x79502f,
-    roughness: 1
-});
-
-const trunk = new THREE.Mesh(
-    trunkGeometry,
-    trunkMaterial
-);
-
-trunk.position.y = 0;
-tree.add(trunk);
-
-// 樹冠
-const leavesGeometry = new THREE.SphereGeometry(
-    10,
-    8,
-    8
-);
+            scene.add(platform);
 
-const leavesMaterial = new THREE.MeshStandardMaterial({
-    color: 0x267b38,
-    roughness: 1
-});
-
-const leaves = new THREE.Mesh(
-    leavesGeometry,
-    leavesMaterial
-);
-
-leaves.position.y = 5.5;
-tree.add(leaves);
 
-// 加入場景
-tree.position.set(5, 13, 5);
 
-scene.add(tree);
+            // ============================
+            // 建立 3D 樹木
+            // ============================
 
+            // 樹木群組
+            const tree = new THREE.Group();
 
+            // 樹幹
+            const trunkGeometry = new THREE.CylinderGeometry(
+                2,  // 上方半徑
+                4,   // 下方半徑
+                30,     // 高度
+                8      // 圓周分段
+            );
 
- // ============================
- // 建立 3D 人物
- // ============================
+            const trunkMaterial = new THREE.MeshStandardMaterial({
+                color: 0x79502f,
+                roughness: 1
+            });
+
+            const trunk = new THREE.Mesh(
+                trunkGeometry,
+                trunkMaterial
+            );
+
+            trunk.position.y = 0;
+            tree.add(trunk);
+
+            // 樹冠
+            const leavesGeometry = new THREE.SphereGeometry(
+                10,
+                8,
+                8
+            );
+
+            const leavesMaterial = new THREE.MeshStandardMaterial({
+                color: 0x267b38,
+                roughness: 1
+            });
+
+            const leaves = new THREE.Mesh(
+                leavesGeometry,
+                leavesMaterial
+            );
+
+            leaves.position.y = 5.5;
+            tree.add(leaves);
+
+            // 加入場景
+            tree.position.set(5, 13, 5);
+
+            scene.add(tree);
+
+
+
+            // ============================
+            // 建立 3D 人物
+            // ============================
+
+            const characterGroup = new THREE.Group();
+
+            // 人物材質
+            const characterSkin = new THREE.MeshStandardMaterial({
+                color: 0xffd1a4,
+                roughness: 1
+            });
+
+            const characterClothes = new THREE.MeshStandardMaterial({
+                color: 0x3867a8,
+                roughness: 1
+            });
+
+            const characterPants = new THREE.MeshStandardMaterial({
+                color: 0x303744,
+                roughness: 1
+            });
+
+            // 頭部
+            const characterHead = new THREE.Mesh(
+                new THREE.SphereGeometry(0.4, 16, 12),
+                characterSkin
+            );
+            characterHead.position.y = 2.5;
+
+            // ============================
+            // 人物眼睛
+            // ============================
+
+            // 眼白材質
+            const eyeWhiteMaterial = new THREE.MeshStandardMaterial({
+                color: 0xffffff
+            });
+
+            // 黑色瞳孔材質
+            const pupilMaterial = new THREE.MeshStandardMaterial({
+                color: 0x202020
+            });
+
+            // 眼睛幾何
+            const eyeGeometry = new THREE.SphereGeometry(
+                0.09, 12, 12
+            );
+
+            // 瞳孔幾何
+            const pupilGeometry = new THREE.SphereGeometry(
+                0.045, 12, 12
+            );
 
-const characterGroup = new THREE.Group();
+            // 左眼
+            const leftEye = new THREE.Mesh(
+                eyeGeometry,
+                eyeWhiteMaterial
+            );
+
+            leftEye.position.set(-0.15, 2.55, -0.34);
+            characterGroup.add(leftEye);
+
+            // 右眼
+            const rightEye = new THREE.Mesh(
+                eyeGeometry,
+                eyeWhiteMaterial
+            );
+
+            rightEye.position.set(0.15, 2.55, -0.34);
+            characterGroup.add(rightEye);
+
+            // 左瞳孔
+            const leftPupil = new THREE.Mesh(
+                pupilGeometry,
+                pupilMaterial
+            );
+
+            leftPupil.position.set(-0.15, 2.55, -0.42);
+            characterGroup.add(leftPupil);
+
+            // 右瞳孔
+            const rightPupil = new THREE.Mesh(
+                pupilGeometry,
+                pupilMaterial
+            );
+
+            rightPupil.position.set(0.15, 2.55, -0.42);
+            characterGroup.add(rightPupil);
+
+            // ============================
+            // 人物頭髮
+            // ============================
+
+            const hairMaterial = new THREE.MeshStandardMaterial({
+                color: 0x39251b,
+                roughness: 1
+            });
+
+            // 頭頂頭髮
+            const hairGeometry = new THREE.SphereGeometry(
+                0.43, 16, 12
+            );
+
+            const hair = new THREE.Mesh(
+                hairGeometry,
+                hairMaterial
+            );
 
-// 人物材質
-const characterSkin = new THREE.MeshStandardMaterial({
-    color: 0xffd1a4,
-    roughness: 1
-});
+            hair.position.set(0, 2.75, 0);
+            hair.scale.set(1, 0.65, 1);
+
+            characterGroup.add(hair);
+
+            // 左側瀏海
+            const bangGeometry = new THREE.SphereGeometry(
+                0.18, 12, 8
+            );
 
-const characterClothes = new THREE.MeshStandardMaterial({
-    color: 0x3867a8,
-    roughness: 1
-});
-
-const characterPants = new THREE.MeshStandardMaterial({
-    color: 0x303744,
-    roughness: 1
-});
+            const leftBang = new THREE.Mesh(
+                bangGeometry,
+                hairMaterial
+            );
 
-// 頭部
-const characterHead = new THREE.Mesh(
-    new THREE.SphereGeometry(0.4, 16, 12),
-    characterSkin
-);
-characterHead.position.y = 2.5;
-characterGroup.add(characterHead);
+            leftBang.position.set(-0.22, 2.78, -0.29);
+            leftBang.scale.set(1, 1.1, 0.7);
 
-// 身體
-const characterBody = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.35, 0.45, 1.1, 8),
-    characterClothes
-);
-characterBody.position.y = 1.6;
-characterGroup.add(characterBody);
+            characterGroup.add(leftBang);
 
-// 左右手臂
-const armGeometry = new THREE.CylinderGeometry(
-    0.12, 0.14, 0.9, 8
-);
+            // 中間瀏海
+            const middleBang = new THREE.Mesh(
+                bangGeometry,
+                hairMaterial
+            );
 
-const leftArm = new THREE.Mesh(armGeometry, characterClothes);
-leftArm.position.set(-0.48, 1.65, 0);
-leftArm.rotation.z = 0.8;
-characterGroup.add(leftArm);
+            middleBang.position.set(0, 2.72, -0.36);
+            middleBang.scale.set(1, 1.2, 0.7);
 
-const rightArm = new THREE.Mesh(armGeometry, characterClothes);
-rightArm.position.set(0.48, 1.65, 0);
-rightArm.rotation.z = -0.8;
-characterGroup.add(rightArm);
+            characterGroup.add(middleBang);
 
-// 左右腿
-const legGeometry = new THREE.CylinderGeometry(
-    0.14, 0.16, 0.8, 8
-);
+            // 右側瀏海
+            const rightBang = new THREE.Mesh(
+                bangGeometry,
+                hairMaterial
+            );
 
-const leftLeg = new THREE.Mesh(legGeometry, characterPants);
-leftLeg.position.set(-0.2, 0.45, 0);
-characterGroup.add(leftLeg);
+            rightBang.position.set(0.22, 2.78, -0.29);
+            rightBang.scale.set(1, 1.1, 0.7);
 
-const rightLeg = new THREE.Mesh(legGeometry, characterPants);
-rightLeg.position.set(0.2, 0.45, 0);
-characterGroup.add(rightLeg);
+            characterGroup.add(rightBang);
 
-// 人物位置
-characterGroup.position.set(20, 0, 8);
+            characterGroup.add(characterHead);
 
-// 加入場景
-scene.add(characterGroup);
+            // 身體
+            const characterBody = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.35, 0.45, 1.1, 8),
+                characterClothes
+            );
+            characterBody.position.y = 1.6;
+            characterGroup.add(characterBody);
 
- // ============================
- // 點擊人物開啟資訊面板
- // ============================
+            // 左右手臂
+            const armGeometry = new THREE.CylinderGeometry(
+                0.12, 0.14, 0.9, 8
+            );
 
-const characterRaycaster = new THREE.Raycaster();
-const characterMouse = new THREE.Vector2();
+            const leftArm = new THREE.Mesh(armGeometry, characterClothes);
+            leftArm.position.set(-0.48, 1.65, 0);
+            leftArm.rotation.z = 0.8;
+            characterGroup.add(leftArm);
 
-const characterPanel = document.getElementById(
-    "characterPanel"
-);
+            const rightArm = new THREE.Mesh(armGeometry, characterClothes);
+            rightArm.position.set(0.48, 1.65, 0);
+            rightArm.rotation.z = -0.8;
+            characterGroup.add(rightArm);
 
-const characterBubble = document.getElementById(
-    "characterBubble"
-);
+            // 左右腿
+            const legGeometry = new THREE.CylinderGeometry(
+                0.14, 0.16, 0.8, 8
+            );
 
-// 點擊人物
-renderer.domElement.addEventListener("click", function(event) {
+            const leftLeg = new THREE.Mesh(legGeometry, characterPants);
+            leftLeg.position.set(-0.2, 1, 0);
+            characterGroup.add(leftLeg);
 
-    const rect = renderer.domElement.getBoundingClientRect();
+            const rightLeg = new THREE.Mesh(legGeometry, characterPants);
+            rightLeg.position.set(0.2, 1, 0);
+            characterGroup.add(rightLeg);
 
-    characterMouse.x =
-        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            // 人物位置
+            characterGroup.position.set(20, 0, 8);
 
-    characterMouse.y =
-        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            // 加入場景
+            scene.add(characterGroup);
+            // ===== 人物繞樹移動設定 =====
 
-    characterRaycaster.setFromCamera(
-        characterMouse,
-        camera
-    );
+            // 移動中心（樹木的位置）
+            const orbitCenter = new THREE.Vector3(0, 0, 0);
 
-    const hits = characterRaycaster.intersectObject(
-        characterGroup,
-        true
-    );
+            // 繞行半徑
+            const orbitRadius = 12;
 
-    if (hits.length > 0) {
-        characterPanel.classList.add("active");
-    }
-});
+            // 移動速度（數值越大，移動越快）
+            const orbitSpeed = 0.5;
 
-// 關閉人物資訊
-document.getElementById(
-    "closeCharacterPanel"
-).addEventListener("click", function() {
+            // 目前移動角度
+            let orbitAngle = 0;
 
-    characterPanel.classList.remove("active");
+            // 時間控制
+            const characterClock = new THREE.Clock();
+            // ===== 人物走路動態 =====
 
-});
-// ============================
- // 更新人物頭上對話框位置
- // ============================
+            function updateCharacterMovement(delta) {
 
-function updateCharacterBubble() {
+                // 更新繞行角度
+                orbitAngle += orbitSpeed * delta;
 
-    const bubblePosition = new THREE.Vector3(
-        0,
-        3.2,
-        0
-    );
+                // 計算人物在圓形路線上的位置
+                const x = orbitCenter.x + Math.cos(orbitAngle) * orbitRadius;
+                const z = orbitCenter.z + Math.sin(orbitAngle) * orbitRadius;
 
-    characterGroup.localToWorld(bubblePosition);
+                characterGroup.position.set(x, 0, z);
 
-    bubblePosition.project(camera);
+                // 讓人物面向移動方向
+                characterGroup.rotation.y = Math.PI - orbitAngle;
 
-    const screenX =
-        (bubblePosition.x * 0.5 + 0.5) *
-        renderer.domElement.clientWidth;
+                // 腳部擺動速度
+                const walkSpeed = 8;
 
-    const screenY =
-        (-bubblePosition.y * 0.5 + 0.5) *
-        renderer.domElement.clientHeight;
+                // 腳部擺動角度
+                const legSwing = Math.sin(orbitAngle * walkSpeed) * 0.5;
 
-    const rect = renderer.domElement.getBoundingClientRect();
+                // 左右腳交替擺動
+                leftLeg.rotation.x = legSwing;
+                rightLeg.rotation.x = -legSwing;
 
-    characterBubble.style.left =
-        (rect.left + screenX) + "px";
+                // 手臂反向擺動
+                leftArm.rotation.x = -legSwing * 0.7;
+                rightArm.rotation.x = legSwing * 0.7;
+            }
 
-    characterBubble.style.top =
-        (rect.top + screenY) + "px";
+            // ============================
+            // 點擊人物開啟資訊面板
+            // ============================
 
-    // 人物在鏡頭後方時隱藏對話框
-    characterBubble.style.display =
-        bubblePosition.z < 1 ? "block" : "none";
-}
+            const characterRaycaster = new THREE.Raycaster();
+            const characterMouse = new THREE.Vector2();
 
+            const characterPanel = document.getElementById(
+                "characterPanel"
+            );
 
-// 啟用陰影
-trunk.castShadow = true;
-leaves.castShadow = true;
+            const characterBubble = document.getElementById(
+                "characterBubble"
+            );
 
-// 建立雲朵
-function createCloud(x, y, z) {
+            // 點擊人物
+            renderer.domElement.addEventListener("click", function (event) {
 
-    const cloud = new THREE.Group();
+                const rect = renderer.domElement.getBoundingClientRect();
 
-    const cloudMaterial =
-        new THREE.MeshStandardMaterial({
-            color: 0xffffff,
-            roughness: 1
-        });
+                characterMouse.x =
+                    ((event.clientX - rect.left) / rect.width) * 2 - 1;
 
-    const positions = [
-        [0, 0, 0],
-        [2, 0.5, 0],
-        [-2, 0.3, 0],
-        [0.5, 1, 0]
-    ];
+                characterMouse.y =
+                    -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
-    positions.forEach(pos => {
+                characterRaycaster.setFromCamera(
+                    characterMouse,
+                    camera
+                );
 
-        const geometry =
-            new THREE.SphereGeometry(2, 16, 16);
+                const hits = characterRaycaster.intersectObject(
+                    characterGroup,
+                    true
+                );
 
-        const sphere = new THREE.Mesh(
-            geometry,
-            cloudMaterial
-        );
+                if (hits.length > 0) {
+                    characterPanel.classList.add("active");
+                }
+            });
 
-        sphere.position.set(
-            pos[0],
-            pos[1],
-            pos[2]
-        );
+            // 關閉人物資訊
+            document.getElementById(
+                "closeCharacterPanel"
+            ).addEventListener("click", function () {
 
-        cloud.add(sphere);
-    });
+                characterPanel.classList.remove("active");
 
-    cloud.position.set(x, y, z);
+            });
+            // ============================
+            // 更新人物頭上對話框位置
+            // ============================
 
-    scene.add(cloud);
-}
+            function updateCharacterBubble() {
 
-// 天空中的雲朵
+                const bubblePosition = new THREE.Vector3(
+                    0,
+                    3.2,
+                    0
+                );
 
-createCloud(-35, 25, -35);
-createCloud(35, 30, -25);
-createCloud(-40, 35, 30);
-createCloud(40, 25, 35);
-createCloud(0, 38, -50);
+                characterGroup.localToWorld(bubblePosition);
 
-// 8. 動畫
-function animate() {
+                bubblePosition.project(camera);
 
-    requestAnimationFrame(animate);
+                const screenX =
+                    (bubblePosition.x * 0.5 + 0.5) *
+                    renderer.domElement.clientWidth;
 
-    controls.update();
+                const screenY =
+                    (-bubblePosition.y * 0.5 + 0.5) *
+                    renderer.domElement.clientHeight;
 
-    updateCharacterBubble(); // 新增這行
+                const rect = renderer.domElement.getBoundingClientRect();
 
-    renderer.render(scene, camera);
-}
-animate();
+                characterBubble.style.left =
+                    (rect.left + screenX) + "px";
 
-// 9. 重設鏡頭
-document.getElementById("reset")
-.addEventListener("click", () => {
+                characterBubble.style.top =
+                    (rect.top + screenY) + "px";
 
-    camera.position.set(35, 30, 35);
+                // 人物在鏡頭後方時隱藏對話框
+                characterBubble.style.display =
+                    bubblePosition.z < 1 ? "block" : "none";
+            }
 
-    controls.target.set(0, 0, 0);
 
-    controls.update();
-});
+            // 啟用陰影
+            trunk.castShadow = true;
+            leaves.castShadow = true;
 
-// 10. 螢幕尺寸
-window.addEventListener("resize", () => {
+            // 建立雲朵
+            function createCloud(x, y, z) {
 
-    camera.aspect =
-        window.innerWidth / window.innerHeight;
+                const cloud = new THREE.Group();
 
-    camera.updateProjectionMatrix();
+                const cloudMaterial =
+                    new THREE.MeshStandardMaterial({
+                        color: 0xffffff,
+                        roughness: 1
+                    });
 
-    renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-    );
-});
+                const positions = [
+                    [0, 0, 0],
+                    [2, 0.5, 0],
+                    [-2, 0.3, 0],
+                    [0.5, 1, 0]
+                ];
 
-document.getElementById("status").textContent =
-    "3D 平台載入成功";
+                positions.forEach(pos => {
 
-} catch (error) {
+                    const geometry =
+                        new THREE.SphereGeometry(2, 16, 16);
 
-    document.getElementById("status").textContent =
-        "載入失敗：" + error.message;
+                    const sphere = new THREE.Mesh(
+                        geometry,
+                        cloudMaterial
+                    );
 
-    console.error(error);
-}
+                    sphere.position.set(
+                        pos[0],
+                        pos[1],
+                        pos[2]
+                    );
 
-</script>
+                    cloud.add(sphere);
+                });
+
+                cloud.position.set(x, y, z);
+
+                scene.add(cloud);
+            }
+
+            // 天空中的雲朵
+
+            createCloud(-35, 25, -35);
+            createCloud(35, 30, -25);
+            createCloud(-40, 35, 30);
+            createCloud(40, 25, 35);
+            createCloud(0, 38, -50);
+
+            // 8. 動畫
+            function animate() {
+                requestAnimationFrame(animate);
+
+                const delta = Math.min(characterClock.getDelta(), 0.05);
+
+                // 更新人物移動與走路動作
+                updateCharacterMovement(delta);
+
+                controls.update();
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // 9. 重設鏡頭
+            document.getElementById("reset")
+                .addEventListener("click", () => {
+
+                    camera.position.set(35, 30, 35);
+
+                    controls.target.set(0, 0, 0);
+
+                    controls.update();
+                });
+
+            // 10. 螢幕尺寸
+            window.addEventListener("resize", () => {
+
+                camera.aspect =
+                    window.innerWidth / window.innerHeight;
+
+                camera.updateProjectionMatrix();
+
+                renderer.setSize(
+                    window.innerWidth,
+                    window.innerHeight
+                );
+            });
+
+            document.getElementById("status").textContent =
+                "3D 平台載入成功";
+
+        } catch (error) {
+
+            document.getElementById("status").textContent =
+                "載入失敗：" + error.message;
+
+            console.error(error);
+        }
+
+    </script>
 
 </body>
+
 </html>
