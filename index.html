@@ -105,7 +105,21 @@
             font-size: 24px;
             cursor: pointer;
         }
-
+        .cat-bubble {
+    position: absolute;
+    display: none;
+    transform: translate(-50%, -100%);
+    padding: 10px 16px;
+    background: #fff8e7;
+    border: 2px solid #80502f;
+    border-radius: 15px;
+    color: #493323;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 100;
+}
         .character-avatar {
             width: 90px;
             height: 90px;
@@ -123,6 +137,10 @@
 <!-- 人物頭上對話框 -->
 <div id="characterBubble">
     你好！點擊我看看
+</div>
+
+<div id="catBubble" class="cat-bubble">
+    喵～你好！🐱
 </div>
 
 <!-- 右側人物資訊面板 -->
@@ -268,6 +286,213 @@
 
             scene.add(platform);
 
+
+// ============================
+// 草叢物件
+// ============================
+
+const grassMaterials = [
+    new THREE.MeshStandardMaterial({ color: 0x397a35 }),
+    new THREE.MeshStandardMaterial({ color: 0x559b42 }),
+    new THREE.MeshStandardMaterial({ color: 0x75ad4c })
+];
+
+// 建立一株草
+function createGrassBlade(height, material, angle = 0) {
+
+    const geometry = new THREE.ConeGeometry(
+        0.09,
+        height,
+        5
+    );
+
+    const grass = new THREE.Mesh(
+        geometry,
+        material
+    );
+
+    grass.position.y = height / 2;
+    grass.rotation.z = angle;
+
+    return grass;
+}
+
+// 建立一叢草
+function createGrass(x, z, scale = 1) {
+
+    const grassGroup = new THREE.Group();
+
+    // 草葉數量
+    const grassCount = 7;
+
+    for (let i = 0; i < grassCount; i++) {
+
+        const material = grassMaterials[
+            Math.floor(Math.random() * grassMaterials.length)
+        ];
+
+        const height = 0.45 + Math.random() * 1;
+
+        const angle = (Math.random() - 0.5) * 0.8;
+
+        const blade = createGrassBlade(
+            height,
+            material,
+            angle
+        );
+
+        // 草葉分散位置
+        blade.position.x += (Math.random() - 0.5) * 0.5;
+        blade.position.z += (Math.random() - 0.5) * 0.5;
+
+        grassGroup.add(blade);
+    }
+
+    grassGroup.position.set(x, 0, z);
+    grassGroup.scale.setScalar(scale);
+
+    scene.add(grassGroup);
+
+    return grassGroup;
+}
+
+// ============================
+// 花朵物件
+// ============================
+
+// 花瓣顏色
+const flowerColors = [
+    0xff6685, // 粉紅色
+    0xffd84d, // 黃色
+    0xa77bdb, // 紫色
+    0xffffff, // 白色
+    0xff914d  // 橘色
+];
+
+const flowerStemMaterial = new THREE.MeshStandardMaterial({
+    color: 0x397a35
+});
+
+const flowerCenterMaterial = new THREE.MeshStandardMaterial({
+    color: 0xffd84d
+});
+
+// 建立一朵花
+function createFlower(x, z, color = null, scale = 1) {
+
+    const flowerGroup = new THREE.Group();
+
+    // 隨機花瓣顏色
+    const selectedColor = color !== null
+        ? color
+        : flowerColors[
+            Math.floor(Math.random() * flowerColors.length)
+        ];
+
+    const petalMaterial = new THREE.MeshStandardMaterial({
+        color: selectedColor
+    });
+
+    // 花莖
+    const stem = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.025, 0.035, 0.55, 6),
+        flowerStemMaterial
+    );
+
+    stem.position.y = 0.275;
+    flowerGroup.add(stem);
+
+    // 花瓣
+    const petalCount = 5;
+
+    for (let i = 0; i < petalCount; i++) {
+
+        const angle = (Math.PI * 2 / petalCount) * i;
+
+        const petal = new THREE.Mesh(
+            new THREE.SphereGeometry(0.13, 8, 6),
+            petalMaterial
+        );
+
+        petal.scale.set(1, 0.65, 0.8);
+
+        petal.position.set(
+            Math.cos(angle) * 0.14,
+            0.6,
+            Math.sin(angle) * 0.14
+        );
+
+        flowerGroup.add(petal);
+    }
+
+    // 花心
+    const center = new THREE.Mesh(
+        new THREE.SphereGeometry(0.09, 10, 8),
+        flowerCenterMaterial
+    );
+
+    center.position.y = 0.6;
+    flowerGroup.add(center);
+
+    // 設定位置及大小
+    flowerGroup.position.set(x, 0, z);
+    flowerGroup.scale.setScalar(scale);
+
+    scene.add(flowerGroup);
+
+    return flowerGroup;
+}
+// ============================
+// 配置草叢
+// ============================
+
+function createMeadow(count, minX, maxX, minZ, maxZ) {
+
+    for (let i = 0; i < count; i++) {
+
+        const x = minX + Math.random() * (maxX - minX);
+        const z = minZ + Math.random() * (maxZ - minZ);
+
+        createGrass(x, z,  );
+    }
+}
+
+// 生成 80 叢草
+createMeadow(80, -25, 25, -25, 25);
+
+// ============================
+// 配置花朵
+// ============================
+
+function createFlowerField(
+    count,
+    minX,
+    maxX,
+    minZ,
+    maxZ
+) {
+
+    for (let i = 0; i < count; i++) {
+
+        // 隨機產生 X、Z 座標
+        const x = minX + Math.random() * (maxX - minX);
+        const z = minZ + Math.random() * (maxZ - minZ);
+
+        // 隨機花朵大小
+        const scale = 0.7 + Math.random() * 0.6;
+
+        // 隨機花瓣顏色
+        const color = flowerColors[
+            Math.floor(Math.random() * flowerColors.length)
+        ];
+
+        // 建立花朵
+        createFlower(x, z, color, scale);
+    }
+}
+
+// 生成 80 叢草
+createFlowerField(80, -25, 25, -25, 25);
 
 
             // ============================
@@ -564,11 +789,342 @@
                 leftArm.rotation.x = -legSwing * 0.7;
                 rightArm.rotation.x = legSwing * 0.7;
             }
+            // ============================
+// 鞦韆物件
+// ============================
+
+const swingGroup = new THREE.Group();
+
+// 木頭材質
+const woodMaterial = new THREE.MeshStandardMaterial({
+    color: 0x80502f,
+    roughness: 0.9
+});
+
+// 繩子材質
+const ropeMaterial = new THREE.MeshStandardMaterial({
+    color: 0x393027,
+    roughness: 1
+});
+
+// 支架位置
+swingGroup.position.set(-15, 0, 5);
+
+// 建立圓柱木柱的函式
+// 建立圓柱木柱的函式
+function createSwingPole(x, z) {
+    const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.23, 7, 8),
+        woodMaterial
+    );
+
+    // 使用傳入的座標
+    pole.position.set(x, 3.5, z);
+
+    swingGroup.add(pole);
+}
+
+createSwingPole(8, 0);
+
+createSwingPole(12,0);
+// 上方橫桿
+const topBar = new THREE.Mesh(
+    new THREE.BoxGeometry(4, 0.35, 0.35),
+    woodMaterial
+);
+
+topBar.position.set(10, 6.8, 0);
+swingGroup.add(topBar);
+
+// ============================
+// 鞦韆座椅與吊繩
+// ============================
+
+// 擺動群組：原點就是吊繩上端的固定位置
+const swingSeatGroup = new THREE.Group();
+
+swingSeatGroup.position.set(10, 6.8, 0);
+
+// 座椅距離固定點的高度
+const ropeLength = 4.3;
+
+// 吊繩材質
+const ropeGeometry = new THREE.CylinderGeometry(
+    0.035, 0.035, ropeLength, 8
+);
+
+// 左吊繩
+const leftRope = new THREE.Mesh(
+    ropeGeometry,
+    ropeMaterial
+);
+
+leftRope.position.set(-0.65, -ropeLength / 2, 0);
+swingSeatGroup.add(leftRope);
+
+// 右吊繩
+const rightRope = new THREE.Mesh(
+    ropeGeometry,
+    ropeMaterial
+);
+
+rightRope.position.set(0.65, -ropeLength / 2, 0);
+swingSeatGroup.add(rightRope);
+
+// 座板
+const seat = new THREE.Mesh(
+    new THREE.BoxGeometry(1.8, 0.18, 0.65),
+    woodMaterial
+);
+
+seat.position.set(0, -ropeLength, 0);
+swingSeatGroup.add(seat);
+
+// ============================
+// 鞦韆上的貓咪
+// ============================
+
+const catGroup = new THREE.Group();
+
+// 貓咪材質
+const catFur = new THREE.MeshStandardMaterial({
+    color: 0xf0a45d,
+    roughness: 0.9
+});
+
+const catInnerEar = new THREE.MeshStandardMaterial({
+    color: 0xf5a6a6
+});
+
+const catEye = new THREE.MeshStandardMaterial({
+    color: 0x222222
+});
+
+const catNose = new THREE.MeshStandardMaterial({
+    color: 0xf28c9c
+});
+
+const catWhite = new THREE.MeshStandardMaterial({
+    color: 0xffffff
+});
+
+// 身體
+const catBody = new THREE.Mesh(
+    new THREE.SphereGeometry(0.38, 24, 24),
+    catFur
+);
+catBody.scale.set(1, 1.1, 1);
+catBody.position.set(0, -3.78, 0);
+catGroup.add(catBody);
+
+// 頭部
+const catHead = new THREE.Mesh(
+    new THREE.SphereGeometry(0.32, 24, 24),
+    catFur
+);
+catHead.position.set(0, -3.38, -0.18);
+catGroup.add(catHead);
+
+// 左耳
+const leftEar = new THREE.Mesh(
+    new THREE.ConeGeometry(0.13, 0.3, 4),
+    catFur
+);
+leftEar.position.set(-0.2, -3.12, -0.18);
+leftEar.rotation.z = 0.12;
+catGroup.add(leftEar);
+
+// 右耳
+const rightEar = new THREE.Mesh(
+    new THREE.ConeGeometry(0.13, 0.3, 4),
+    catFur
+);
+rightEar.position.set(0.2, -3.12, -0.18);
+rightEar.rotation.z = -0.12;
+catGroup.add(rightEar);
+
+// 耳朵內側
+const leftInnerEar = new THREE.Mesh(
+    new THREE.ConeGeometry(0.065, 0.16, 4),
+    catInnerEar
+);
+leftInnerEar.position.set(-0.2, -3.12, -0.075);
+catGroup.add(leftInnerEar);
+
+const rightInnerEar = new THREE.Mesh(
+    new THREE.ConeGeometry(0.065, 0.16, 4),
+    catInnerEar
+);
+rightInnerEar.position.set(0.2, -3.12, -0.075);
+catGroup.add(rightInnerEar);
+
+// 眼睛
+const leftEye1 = new THREE.Mesh(
+    new THREE.SphereGeometry(0.045, 16, 16),
+    catEye
+);
+leftEye1.position.set(-0.12, -3.36, -0.475);
+catGroup.add(leftEye1);
+
+const rightEye1 = new THREE.Mesh(
+    new THREE.SphereGeometry(0.045, 16, 16),
+    catEye
+);
+rightEye1.position.set(0.12, -3.36, -0.475);
+catGroup.add(rightEye1);
+
+// 鼻子
+const nose = new THREE.Mesh(
+    new THREE.SphereGeometry(0.045, 16, 16),
+    catNose
+);
+nose.scale.set(1, 0.7, 0.6);
+nose.position.set(0, -3.46, -0.49);
+catGroup.add(nose);
+
+// 嘴巴
+const mouth = new THREE.Mesh(
+    new THREE.SphereGeometry(0.035, 12, 12),
+    catWhite
+);
+mouth.scale.set(1, 0.5, 0.5);
+mouth.position.set(0, -3.52, -0.48);
+catGroup.add(mouth);
+
+// 尾巴
+const tailCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.28, -3.85, 0.15),
+    new THREE.Vector3(0.55, -3.7, 0.25),
+    new THREE.Vector3(0.65, -3.45, 0.3),
+    new THREE.Vector3(0.55, -3.3, 0.3)
+]);
+
+const tail = new THREE.Mesh(
+    new THREE.TubeGeometry(tailCurve, 20, 0.07, 8, false),
+    catFur
+);
+
+catGroup.add(tail);
+
+// 加入座椅群組
+swingSeatGroup.add(catGroup);
+
+// 加入鞦韆
+swingGroup.add(swingSeatGroup);
+
+
+// 加入場景
+scene.add(swingGroup);
+
 
             // ============================
             // 點擊人物開啟資訊面板
             // ============================
 
+
+// ============================
+// 點擊貓咪顯示對話框
+// ============================
+// ============================
+// 人物鏡頭跟隨設定
+// ============================
+
+
+const catRaycaster = new THREE.Raycaster();
+const catMouse = new THREE.Vector2();
+
+const catBubble = document.getElementById(
+    "catBubble"
+);
+
+// 點擊貓咪
+renderer.domElement.addEventListener("click", function (event) {
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    catMouse.x =
+        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+    catMouse.y =
+        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    catRaycaster.setFromCamera(
+        catMouse,
+        camera
+    );
+
+    const hits = catRaycaster.intersectObject(
+        catGroup,
+        true
+    );
+
+    if (hits.length > 0) {
+
+        // 顯示或隱藏貓咪對話框
+        catBubble.dataset.visible =
+    catBubble.dataset.visible === "true"
+        ? "false"
+        : "true";
+    }
+});
+
+// ============================
+// 更新貓咪頭上對話框位置
+// ============================
+
+function updateCatBubble() {
+
+    // 取得貓咪頭部的世界座標
+    const bubblePosition = new THREE.Vector3();
+
+    catHead.getWorldPosition(bubblePosition);
+
+    // 將對話框往頭頂上方移動
+    bubblePosition.y += 0.5;
+
+    // 轉換為螢幕座標
+    bubblePosition.project(camera);
+
+    const screenX =
+        (bubblePosition.x * 0.5 + 0.5) *
+        renderer.domElement.clientWidth;
+
+    const screenY =
+        (-bubblePosition.y * 0.5 + 0.5) *
+        renderer.domElement.clientHeight;
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    catBubble.style.left =
+        (rect.left + screenX) + "px";
+
+    catBubble.style.top =
+        (rect.top + screenY) + "px";
+
+    // 貓咪在鏡頭後方時隱藏對話框
+    catBubble.style.display =
+        bubblePosition.z < 1 &&
+        catBubble.dataset.visible === "true"
+            ? "block"
+            : "none";
+}
+            // ============================
+// 人物鏡頭跟隨設定
+// ============================
+
+let isCharacterCameraFollowing = false;
+
+// 鏡頭跟隨速度
+const cameraFollowSpeed = 4;
+
+// 人物鏡頭目標位置
+const characterCameraTarget = new THREE.Vector3();
+
+// 鏡頭移動位置
+const desiredCameraPosition = new THREE.Vector3();
+
+// 位置差值
+const cameraFollowOffset = new THREE.Vector3();
             const characterRaycaster = new THREE.Raycaster();
             const characterMouse = new THREE.Vector2();
 
@@ -602,8 +1158,13 @@
                 );
 
                 if (hits.length > 0) {
-                    characterPanel.classList.add("active");
-                }
+
+    // 開啟人物資訊面板
+    characterPanel.classList.add("active");
+
+    // 啟動鏡頭跟隨
+    isCharacterCameraFollowing = true;
+}
             });
 
             // 關閉人物資訊
@@ -613,10 +1174,56 @@
 
                 characterPanel.classList.remove("active");
 
+                // 停止鏡頭跟隨
+                isCharacterCameraFollowing = false;
+
             });
             // ============================
             // 更新人物頭上對話框位置
             // ============================
+
+// ============================
+// 人物鏡頭跟隨
+// ============================
+
+function updateCharacterCameraFollow(delta) {
+
+    // 沒有啟動跟隨時不執行
+    if (!isCharacterCameraFollowing) return;
+
+    // 取得人物目前的世界座標
+    characterGroup.getWorldPosition(characterCameraTarget);
+
+    // 鏡頭對準人物上半身
+    characterCameraTarget.y += 1.2;
+
+    // 計算平滑移動速度
+    const smooth = 1 - Math.exp(
+        -cameraFollowSpeed * delta
+    );
+
+    // 計算人物與目前鏡頭目標的距離
+    cameraFollowOffset.subVectors(
+        characterCameraTarget,
+        controls.target
+    );
+
+    // 計算鏡頭應該移動到的位置
+    desiredCameraPosition.copy(camera.position);
+    desiredCameraPosition.add(cameraFollowOffset);
+
+    // 平滑移動鏡頭目標
+    controls.target.lerp(
+        characterCameraTarget,
+        smooth
+    );
+
+    // 平滑移動攝影機
+    camera.position.lerp(
+        desiredCameraPosition,
+        smooth
+    );
+}
 
             function updateCharacterBubble() {
 
@@ -650,7 +1257,7 @@
                 characterBubble.style.display =
                     bubblePosition.z < 1 ? "block" : "none";
             }
-
+            
 
             // 啟用陰影
             trunk.castShadow = true;
@@ -706,20 +1313,54 @@
             createCloud(40, 25, 35);
             createCloud(0, 38, -50);
 
+            // 鞦韆擺動速度
+const swingSpeed = 2;
+
+// 鞦韆擺動幅度
+const swingAmplitude = 0.25;
+
+function updateSwing(delta) {
+
+    const time = characterClock.elapsedTime;
+
+    const swingAngle = Math.sin(time * swingSpeed)
+                     * swingAmplitude;
+
+    swingSeatGroup.rotation.x = swingAngle;
+}
             // 8. 動畫
             function animate() {
-                requestAnimationFrame(animate);
 
-                const delta = Math.min(characterClock.getDelta(), 0.05);
+    requestAnimationFrame(animate);
 
-                // 更新人物移動與走路動作
-                updateCharacterMovement(delta);
+    // ① 先取得每一幀經過的時間
+    const delta = characterClock.getDelta();
 
-                controls.update();
+    // ② 更新人物移動
+    updateCharacterMovement(delta);
 
-                renderer.render(scene, camera);
-            }
-            animate();
+    // ③ 更新人物對話框
+    updateCharacterBubble();
+
+    // ④ 更新鞦韆
+    updateSwing(delta);
+
+    // ⑤ 更新貓咪對話框
+    updateCatBubble();
+
+    // ⑥ 更新人物鏡頭跟隨
+    updateCharacterCameraFollow(delta);
+
+    // ⑦ 更新控制器
+    controls.update();
+
+    // ⑧ 渲染畫面
+    renderer.render(scene, camera);
+}
+
+// 啟動動畫
+animate();
+
 
             // 9. 重設鏡頭
             document.getElementById("reset")
