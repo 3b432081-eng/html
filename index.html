@@ -548,7 +548,142 @@ createFlowerField(80, -25, 25, -25, 25);
 
             scene.add(tree);
 
+            // ============================
+// 落葉效果
+// ============================
 
+// 落葉群組
+const fallingLeaves = new THREE.Group();
+scene.add(fallingLeaves);
+
+// 落葉顏色
+const leafMaterials = [
+    new THREE.MeshStandardMaterial({
+        color: 0x2e8b35,
+        side: THREE.DoubleSide
+    }),
+    new THREE.MeshStandardMaterial({
+        color: 0x4caf50,
+        side: THREE.DoubleSide
+    }),
+    new THREE.MeshStandardMaterial({
+        color: 0x76b947,
+        side: THREE.DoubleSide
+    }),
+    new THREE.MeshStandardMaterial({
+        color: 0x9ccc65,
+        side: THREE.DoubleSide
+    })
+];
+
+// 落葉數量
+const leafCount = 60;
+
+// 儲存落葉資料
+const leafData = [];
+
+// 建立落葉
+for (let i = 0; i < leafCount; i++) {
+
+    // 使用扁平球體製作葉片
+    const leaf = new THREE.Mesh(
+        new THREE.SphereGeometry(0.18, 8, 6),
+        leafMaterials[
+            Math.floor(Math.random() * leafMaterials.length)
+        ]
+    );
+
+    // 葉片形狀
+    leaf.scale.set(
+        1.4,
+        0.15,
+        0.65
+    );
+
+    // 初始位置：樹冠附近
+    leaf.position.set(
+        (Math.random() - 0.5) * 9,
+        12 + Math.random() * 16,
+        (Math.random() - 0.5) * 9
+    );
+
+    // 初始旋轉
+    leaf.rotation.set(
+        Math.random() * Math.PI,
+        Math.random() * Math.PI,
+        Math.random() * Math.PI
+    );
+
+    fallingLeaves.add(leaf);
+
+    // 儲存動畫參數
+    leafData.push({
+        mesh: leaf,
+
+        // 下落速度
+        speed: 1.2 + Math.random() * 1.5,
+
+        // 左右飄動幅度
+        sway: 0.5 + Math.random() * 1.2,
+
+        // 飄動速度
+        swaySpeed: 1 + Math.random() * 2,
+
+        // 初始相位
+        phase: Math.random() * Math.PI * 2,
+
+        // 斜向飄落程度
+        drift: 0.5 + Math.random() * 1.5
+    });
+}
+
+// ============================
+// 更新落葉動畫
+// ============================
+
+function updateFallingLeaves(delta) {
+
+    const time = characterClock.elapsedTime;
+
+    leafData.forEach((leaf) => {
+
+        const mesh = leaf.mesh;
+
+        // 向下飄落
+        mesh.position.y -= leaf.speed * delta;
+
+        // 斜向飄動
+        mesh.position.x +=
+            leaf.drift * delta * -1;
+
+        // 左右搖擺
+        mesh.position.x +=
+            Math.sin(time * leaf.swaySpeed + leaf.phase)
+            * leaf.sway * delta;
+
+        mesh.position.z +=
+            Math.cos(time * leaf.swaySpeed + leaf.phase)
+            * leaf.sway * delta * 0.5;
+
+        // 葉片旋轉
+        mesh.rotation.x += delta * 1.5;
+        mesh.rotation.y += delta * 1.2;
+        mesh.rotation.z += delta * 2;
+
+        // 落到地面後重新生成
+        if (mesh.position.y < 0.5) {
+
+            mesh.position.set(
+                (Math.random() - 0.5) * 9,
+                15 + Math.random() * 10,
+                (Math.random() - 0.5) * 9
+            );
+
+            leaf.phase = Math.random() * Math.PI * 2;
+        }
+
+    });
+}
 
             // ============================
             // 建立 3D 人物
@@ -1351,6 +1486,7 @@ function updateSwing(delta) {
     // ⑥ 更新人物鏡頭跟隨
     updateCharacterCameraFollow(delta);
 
+    updateFallingLeaves(delta);
     // ⑦ 更新控制器
     controls.update();
 
